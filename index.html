@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"/>
+<meta name="theme-color" content="#09090E"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="Velvet"/>
+<meta name="description" content="Velvet — Conexiones privadas exclusivas para adultos +18"/>
+<title>Velvet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet"/>
+<style>
+/* ═══════════════════════════════════════════════════════════
+   VELVET — COMPLETE STYLES
+═══════════════════════════════════════════════════════════ */
+:root{
+  --bg:#09090E;--surf:#111118;--card:#181824;--card2:#1E1E2C;
+  --border:rgba(255,255,255,.07);--border2:rgba(255,255,255,.12);
+  --gold:#C9A96E;--gold2:#E8C876;--gold-soft:rgba(201,169,110,.14);--gold-glow:rgba(201,169,110,.32);
+  --rose:#E8547A;--rose-glow:rgba(232,84,122,.28);
+  --purple:#9B6DFF;--green:#34D399;
+  --txt:#EDE9E3;--txt2:#8C8A99;--txt3:#44424F;
+  --r:var(--rose);--g:var(--gold);
+  --fd:'Cormorant Garamond',Georgia,serif;
+  --fb:'DM Sans',system-ui,sans-serif;
+  --safe-top:env(safe-area-inset-top,44px);
+  --safe-bot:env(safe-area-inset-bottom,20px);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--bg);font-family:var(--fb);color:var(--txt);overscroll-behavior:none;-webkit-font-smoothing:antialiased}
+::-webkit-scrollbar{width:2px}::-webkit-scrollbar-thumb{background:var(--border2);border-radius:4px}
+
+/* ── ANIMATIONS ─────────────────────────────────────────── */
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes scaleIn{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes heartbeat{0%,100%{transform:scale(1)}50%{transform:scale(1.22)}}
+@keyframes shimmer{0%{background-position:-400% 0}100%{background-position:400% 0}}
+@keyframes goldGlow{0%,100%{box-shadow:0 0 24px var(--gold-glow)}50%{box-shadow:0 0 48px var(--gold-glow),0 0 80px rgba(201,169,110,.14)}}
+@keyframes swipeR{to{transform:translateX(150%) rotate(20deg);opacity:0}}
+@keyframes swipeL{to{transform:translateX(-150%) rotate(-20deg);opacity:0}}
+@keyframes matchPop{0%{transform:scale(0) rotate(-8deg);opacity:0}65%{transform:scale(1.06) rotate(1deg)}100%{transform:scale(1);opacity:1}}
+@keyframes toastSlide{0%{transform:translateX(-50%) translateY(-70px);opacity:0}12%{transform:translateX(-50%) translateY(0);opacity:1}85%{transform:translateX(-50%) translateY(0);opacity:1}100%{transform:translateX(-50%) translateY(-70px);opacity:0}}
+@keyframes ripple{to{transform:scale(4);opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ── LAYOUT ──────────────────────────────────────────────── */
+#app{width:100%;height:100dvh;max-width:430px;margin:0 auto;position:relative;overflow:hidden;background:var(--bg)}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;background:var(--bg)}
+.scrollable{overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1}
+.hidden{display:none!important}
+
+/* ── TYPOGRAPHY ──────────────────────────────────────────── */
+.display{font-family:var(--fd);font-weight:300;letter-spacing:.03em}
+.gold-text{background:linear-gradient(135deg,#C9A96E,#F0D080,#C9A96E);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+/* ── CARDS ───────────────────────────────────────────────── */
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px}
+.card2{background:var(--card2);border:1px solid var(--border);border-radius:14px}
+
+/* ── BUTTONS ─────────────────────────────────────────────── */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;cursor:pointer;font-family:var(--fb);font-weight:600;border-radius:50px;transition:all .2s;position:relative;overflow:hidden}
+.btn:active{transform:scale(.95)}
+.btn-gold{background:linear-gradient(135deg,#C9A96E,#F0D080,#C9A96E);background-size:200% auto;color:#09090E}
+.btn-gold:hover{background-position:right center;box-shadow:0 8px 28px var(--gold-glow)}
+.btn-ghost{background:transparent;color:var(--txt);border:1.5px solid var(--border2)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.btn-rose{background:var(--rose);color:#fff}
+.btn-dark{background:var(--surf);color:var(--txt2);border:1px solid var(--border)}
+.btn-wa{background:#25D366;color:#fff;box-shadow:0 6px 24px rgba(37,211,102,.3)}
+.btn-wa:hover{opacity:.9}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+
+/* ── INPUTS ──────────────────────────────────────────────── */
+.input{width:100%;background:var(--surf);border:1.5px solid var(--border);color:var(--txt);border-radius:14px;padding:15px 18px;font-family:var(--fb);font-size:15px;outline:none;transition:.2s;-webkit-appearance:none;appearance:none}
+.input:focus{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-soft)}
+.input::placeholder{color:var(--txt3)}
+select.input{cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238C8A99' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:42px}
+textarea.input{resize:none;line-height:1.55}
+
+/* ── BADGES ──────────────────────────────────────────────── */
+.badge-vip{background:linear-gradient(135deg,#C9A96E,#FFD700);color:#09090E;font-size:9px;font-weight:800;padding:2px 8px;border-radius:20px;letter-spacing:.6px;text-transform:uppercase}
+.dot-online{width:10px;height:10px;background:var(--green);border-radius:50%;border:2.5px solid var(--card);animation:pulse 2.5s infinite}
+
+/* ── BOTTOM NAV ──────────────────────────────────────────── */
+#bottom-nav{position:absolute;bottom:0;left:0;right:0;background:rgba(17,17,24,.94);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:10px 0;padding-bottom:calc(10px + var(--safe-bot));z-index:100}
+.nav-item{display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;padding:5px 14px;border-radius:12px;transition:.15s;position:relative;-webkit-tap-highlight-color:transparent}
+.nav-item:active{background:var(--border)}
+.nav-label{font-size:10px;font-weight:500;color:var(--txt3)}
+.nav-item.active .nav-label{color:var(--gold)}
+.nav-badge{position:absolute;top:2px;right:8px;background:var(--rose);color:#fff;font-size:9px;font-weight:800;min-width:15px;height:15px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid var(--bg)}
+.nav-icon{transition:.2s}
+.nav-item.active .nav-icon{filter:drop-shadow(0 0 6px var(--gold-glow))}
+
+/* ── STORY RING ──────────────────────────────────────────── */
+.story-ring{padding:2.5px;background:linear-gradient(135deg,var(--rose),var(--purple),var(--gold));border-radius:50%;display:inline-block}
+
+/* ── INTEREST TAG ────────────────────────────────────────── */
+.tag{background:var(--gold-soft);color:var(--gold);border:1px solid var(--gold-glow);border-radius:20px;padding:4px 13px;font-size:12px;font-weight:500}
+
+/* ── CHAT BUBBLES ────────────────────────────────────────── */
+.bubble-me{background:linear-gradient(135deg,var(--gold),#E8C876);color:#09090E;border-radius:18px 18px 4px 18px}
+.bubble-them{background:var(--card);color:var(--txt);border-radius:18px 18px 18px 4px;border:1px solid var(--border)}
+
+/* ── OVERLAY ─────────────────────────────────────────────── */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);z-index:500;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 28px}
+
+/* ── SWIPE CARD ──────────────────────────────────────────── */
+.swipe-card{position:absolute;inset:0;border-radius:26px;overflow:hidden;background:var(--card);user-select:none;-webkit-user-select:none;transform-origin:50% 110%}
+.anim-r{animation:swipeR .36s cubic-bezier(.6,.04,.98,.34) forwards}
+.anim-l{animation:swipeL .36s cubic-bezier(.6,.04,.98,.34) forwards}
+
+/* ── CHECKBOX ────────────────────────────────────────────── */
+.check-box{width:22px;height:22px;border-radius:7px;border:2px solid var(--border2);background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.2s;flex-shrink:0}
+.check-box.on{border-color:var(--gold);background:var(--gold)}
+
+/* ── TOAST ───────────────────────────────────────────────── */
+.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:var(--card);border:1px solid var(--gold-glow);border-radius:14px;padding:12px 20px;display:flex;align-items:center;gap:10px;z-index:900;white-space:nowrap;animation:toastSlide 4s ease forwards;box-shadow:0 8px 32px rgba(0,0,0,.6);font-size:14px;font-weight:500}
+
+/* ── SEPARATOR ───────────────────────────────────────────── */
+.sep{height:1px;background:var(--border);margin:0 20px}
+
+/* ═══════════════════════════════════════════════════════════
+   SVG ICONS (inline)
+═══════════════════════════════════════════════════════════ */
+svg{display:inline-block;vertical-align:middle;flex-shrink:0}
+</style>
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════
+   ⚙️  CONFIGURACIÓN — EDITÁ SOLO ESTA SECCIÓN
+═══════════════════════════════════════════════════════════ */
+const CFG = {
+  appName:     "Velvet",
+  tagline:     "Conexiones Privadas",
+
+  // ── MERCADO PAGO ─────────────────────────────────────────
+  mpCuenta:    "722969010465924062",   // ← TU NÚMERO DE CUENTA
+  mpAlias:     "velvet.luisfernando",          // ← TU ALIAS (cambialo en tu cuenta MP)
+  mpLink:      "",                      // ← Link de pago MP (opcional)
+
+  // ── WHATSAPP SOPORTE ─────────────────────────────────────
+  waSoporte:   "524481068542",         // ← TU NÚMERO SIN + NI ESPACIOS
+
+  // ── ADMIN EMAILS ─────────────────────────────────────────
+  adminEmails: ["luisfergonzalez189@gmail.com"],    // ← TU EMAIL DE ADMIN
+
+  // ── PLANES ───────────────────────────────────────────────
+  planes: {
+    semana: { label:"7 días",  precio:"$2.999",  dias:7,   popular:false },
+    mes:    { label:"1 mes",   precio:"$7.999",  dias:30,  popular:true  },
+    anual:  { label:"1 año",   precio:"$59.999", dias:365, popular:false, ahorro:"Ahorrás 37%" },
+  }
+};
+
+/* ═══════════════════════════════════════════════════════════
+   MOCK DATA
+═══════════════════════════════════════════════════════════ */
+const PROFILES = [
+  {id:"p1",name:"Valentina",age:25,city:"Buenos Aires",dist:"2 km",bio:"Fotógrafa de alma. Vivo por los atardeceres y las conversaciones sin filtro. ✨",verified:true,premium:true,online:true,wa:"5491100000001",photos:["https://i.pravatar.cc/600?img=47","https://i.pravatar.cc/600?img=48","https://i.pravatar.cc/600?img=49"],interests:["Fotografía","Arte","Viajes"]},
+  {id:"p2",name:"Camila",age:28,city:"Buenos Aires",dist:"5 km",bio:"Diseñadora gráfica. Café, libros y planes espontáneos son mi vida 📚",verified:true,premium:false,online:false,wa:"5491100000002",photos:["https://i.pravatar.cc/600?img=44","https://i.pravatar.cc/600?img=45"],interests:["Diseño","Lectura","Música"]},
+  {id:"p3",name:"Sebastián",age:31,city:"Buenos Aires",dist:"8 km",bio:"Viajero. 47 países y contando 🌍 Buscando aventuras locales.",verified:false,premium:true,online:true,wa:"5491100000003",photos:["https://i.pravatar.cc/600?img=12","https://i.pravatar.cc/600?img=13"],interests:["Viajes","Deportes","Cine"]},
+  {id:"p4",name:"Lucía",age:23,city:"Buenos Aires",dist:"3 km",bio:"Chef apasionada 🍳 El camino al corazón pasa por la cocina.",verified:true,premium:false,online:true,wa:"5491100000004",photos:["https://i.pravatar.cc/600?img=41","https://i.pravatar.cc/600?img=42","https://i.pravatar.cc/600?img=43"],interests:["Cocina","Arte","Moda"]},
+  {id:"p5",name:"Andrés",age:29,city:"Buenos Aires",dist:"12 km",bio:"Músico de jazz. Las noches son mejores con buena compañía 🎷",verified:true,premium:true,online:false,wa:"5491100000005",photos:["https://i.pravatar.cc/600?img=15","https://i.pravatar.cc/600?img=16"],interests:["Música","Arte","Moda"]},
+  {id:"p6",name:"Sofía",age:26,city:"Buenos Aires",dist:"4 km",bio:"Psicóloga. Me gustan las personas que piensan diferente 🧠",verified:true,premium:true,online:true,wa:"5491100000006",photos:["https://i.pravatar.cc/600?img=38","https://i.pravatar.cc/600?img=39"],interests:["Psicología","Meditación","Naturaleza"]},
+];
+const MATCHES = [
+  {id:"p1",name:"Valentina",age:25,online:true,verified:true,premium:true,photo:"https://i.pravatar.cc/200?img=47",lastMsg:"¿Cuándo nos vemos? 😊",time:"2m",unread:2},
+  {id:"p4",name:"Lucía",age:23,online:true,verified:true,premium:false,photo:"https://i.pravatar.cc/200?img=41",lastMsg:"Foto enviada 📷",time:"18m",unread:1},
+  {id:"p2",name:"Camila",age:28,online:false,verified:true,premium:false,photo:"https://i.pravatar.cc/200?img=44",lastMsg:"¡La próxima semana! 🙌",time:"2h",unread:0},
+  {id:"p6",name:"Sofía",age:26,online:true,verified:true,premium:true,photo:"https://i.pravatar.cc/200?img=38",lastMsg:"Me pareció muy interesante...",time:"1d",unread:0},
+];
+const CHAT_MSGS = [
+  {id:1,from:"them",text:"¡Hola! Vi tu perfil y me pareció genial 🔥",time:"10:23"},
+  {id:2,from:"me",text:"Hola Valentina! Gracias ✨",time:"10:25"},
+  {id:3,from:"them",text:"¿De qué barrio sos?",time:"10:26"},
+  {id:4,from:"me",text:"De Palermo! Vos?",time:"10:28"},
+  {id:5,from:"them",text:"De Belgrano 😍 estamos cerca entonces",time:"10:30"},
+  {id:6,from:"them",text:"¿Un café esta semana?",time:"10:31"},
+];
+const AUTO_REPLIES = ["😊","¡Genial!","Qué bueno eso 🔥","Cuéntame más 👀","Jajaja sí! 😂","Me parece perfecto ✨","Dale! 🎉"];
+const ADMIN_PAYMENTS = [
+  {id:"pay1",name:"Valentina M.",plan:"Mensual",amount:"$7.999",status:"pendiente",time:"hace 1h"},
+  {id:"pay2",name:"Lucía P.",plan:"Anual",amount:"$59.999",status:"pagado",time:"hace 3h"},
+  {id:"pay3",name:"Andrés G.",plan:"Mensual",amount:"$7.999",status:"pagado",time:"ayer"},
+  {id:"pay4",name:"Sofía R.",plan:"Semana",amount:"$2.999",status:"pendiente",time:"hace 5h"},
+];
+const ADMIN_REPORTS = [
+  {id:"r1",reporter:"Usuario_123",reported:"Perfil_Falso44",reason:"Perfil falso / spam",time:"hace 30m"},
+  {id:"r2",reporter:"Camila_BA",reported:"MaxiX99",reason:"Comportamiento inapropiado",time:"hace 2h"},
+  {id:"r3",reporter:"Luci_P",reported:"AnonUser88",reason:"Foto inapropiada",time:"hace 5h"},
+];
+
+/* ═══════════════════════════════════════════════════════════
+   STATE
+═══════════════════════════════════════════════════════════ */
+let S = {
+  screen: "splash",
+  user: null,
+  swipeIdx: 0,
+  photoIdx: 0,
+  swipeAnim: null,
+  activeChat: null,
+  chatMsgs: [...CHAT_MSGS],
+  loginMode: "login",
+  regStep: 1,
+  age18: false,
+  terms: false,
+  premiumPlan: "mes",
+  premiumStep: 1,
+  adminTab: "usuarios",
+  adminUsers: PROFILES.map(p=>({...p,banned:false})),
+  adminPayments: [...ADMIN_PAYMENTS],
+  matchProfile: null,
+  showMatch: false,
+  toast: null,
+  likeHint: null,
+  profileTab: "fotos",
+  // touch
+  touchStart: 0,
+  touchDx: 0,
+  isDragging: false,
+};
+
+/* ═══════════════════════════════════════════════════════════
+   HELPERS
+═══════════════════════════════════════════════════════════ */
+const $ = id => document.getElementById(id);
+const qs = sel => document.querySelector(sel);
+const qsa = sel => document.querySelectorAll(sel);
+const timeNow = () => new Date().toLocaleTimeString("es",{hour:"2-digit",minute:"2-digit"});
+
+function navigate(screen){
+  S.screen = screen;
+  render();
+}
+
+function showToast(msg, emoji="✨"){
+  const old = $("velvet-toast");
+  if(old) old.remove();
+  const t = document.createElement("div");
+  t.id = "velvet-toast";
+  t.className = "toast";
+  t.innerHTML = `<span style="font-size:18px">${emoji}</span><span>${msg}</span>`;
+  document.body.appendChild(t);
+  setTimeout(()=>{ if($("velvet-toast")) $("velvet-toast").remove(); }, 4200);
+}
+
+function openWA(phone, msg="Hola! Te vi en Velvet 🔥"){
+  window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`,"_blank");
+}
+
+/* ═══════════════════════════════════════════════════════════
+   SVG ICONS
+═══════════════════════════════════════════════════════════ */
+const IC = {
+  home:    (c,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>`,
+  heart:   (c,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>`,
+  heartF:  (c,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${c}" stroke="none"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>`,
+  chat:    (c,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>`,
+  user:    (c,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>`,
+  crown:   (c,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20M5 20l-2-12 5 4 4-8 4 8 5-4-2 12"/></svg>`,
+  fire:    (c,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0011 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 11-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 002.5 3z"/></svg>`,
+  star:    (c,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>`,
+  bolt:    (c,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${c}" stroke="none"><polygon points="13,2 3,14 12,14 11,22 21,10 12,10"/></svg>`,
+  x:       (c,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`,
+  check:   (c,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20,6 9,17 4,12"/></svg>`,
+  send:    (c,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22,2 15,22 11,13 2,9"/></svg>`,
+  back:    (c,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12,19 5,12 12,5"/></svg>`,
+  map:     (c,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
+  mic:     (c,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>`,
+  img:     (c,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg>`,
+  settings:(c,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>`,
+  bell:    (c,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>`,
+  flag:    (c,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>`,
+  trash:   (c,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="3,6 5,6 21,6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a1 1 0 011-1h4a1 1 0 011 1v2"/></svg>`,
+  more:    (c,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${c}" stroke="none"><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/><circle cx="5" cy="12" r="1.5"/></svg>`,
+  wa:      (c,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${c}"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>`,
+  shield:  (c,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
+  logout:  (c,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16,17 21,12 16,7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>`,
+  plus:    (c,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>`,
+  camera:  (c,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>`,
+  filter:  (c,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="22,3 2,3 10,12.46 10,19 14,21 14,12.46"/></svg>`,
+};
+
+/* ═══════════════════════════════════════════════════════════
+   BOTTOM NAV
+═══════════════════════════════════════════════════════════ */
+const NAV_HIDDEN = ["splash","login","chat","admin"];
+const NAV_ITEMS = [
+  {id:"discover", icon:"fire",  label:"Descubrir"},
+  {id:"matches",  icon:"heart", label:"Matches", badge:3},
+  {id:"chats",    icon:"chat",  label:"Chats",   badge:3},
+  {id:"premium",  icon:"crown", label:"VIP"},
+  {id:"profile",  icon:"user",  label:"Perfil"},
+];
+
+function renderNav(){
+  const nav = $("bottom-nav");
+  if(!nav) return;
+  if(NAV_HIDDEN.includes(S.screen)){ nav.style.display="none"; return; }
+  nav.style.display="flex";
+  nav.innerHTML = NAV_ITEMS.map(item=>{
+    const active = S.screen===item.id;
+    const ic = {fire:IC.fire, heart:IC.heart, chat:IC.chat, crown:IC.crown, user:IC.user}[item.icon];
+    const c = active ? "var(--gold)" : "var(--txt3)";
+    return `<div class="nav-item ${active?"active":""}" onclick="navigate('${item.id}')">
+      ${item.badge&&!active?`<div class="nav-badge">${item.badge}</div>`:""}
+      <div class="nav-icon">${ic(c,24)}</div>
+      <span class="nav-label">${item.label}</span>
+    </div>`;
+  }).join("");
+}
+
+/* ═══════════════════════════════════════════════════════════
+   SCREENS
+═══════════════════════════════════════════════════════════ */
+
+/* ── SPLASH ──────────────────────────────────────────────── */
+function screenSplash(){
+  setTimeout(()=>navigate("login"), 2400);
+  return `<div class="screen" style="background:radial-gradient(ellipse at 50% 40%,#1E1028 0%,var(--bg) 65%);align-items:center;justify-content:center;gap:0">
+    <div style="animation:float 3s ease-in-out infinite;margin-bottom:24px">
+      <div style="width:90px;height:90px;border-radius:28px;background:linear-gradient(135deg,#E8547A,#C9A96E);display:flex;align-items:center;justify-content:center;box-shadow:0 0 60px rgba(232,84,122,.4),0 0 40px rgba(201,169,110,.2)">
+        ${IC.heartF("white",46)}
+      </div>
+    </div>
+    <div class="display gold-text" style="font-size:54px;animation:fadeIn .8s .3s both">Velvet</div>
+    <div style="color:var(--txt2);font-size:12px;letter-spacing:5px;margin-top:10px;text-transform:uppercase;animation:fadeIn .8s .6s both">Conexiones Privadas</div>
+    <div style="margin-top:60px;width:50px;height:1.5px;background:linear-gradient(90deg,transparent,var(--gold),transparent);animation:fadeIn 1s 1s both"></div>
+    <div style="position:absolute;bottom:48px;color:var(--txt3);font-size:11px;letter-spacing:.5px;animation:fadeIn 1s 1.4s both">+18 · Solo para adultos</div>
+  </div>`;
+}
+
+/* ── LOGIN / REGISTRO ────────────────────────────────────── */
+function screenLogin(){
+  const m = S.loginMode;
+  const st = S.regStep;
+  return `<div class="screen" style="background:radial-gradient(ellipse at top,#1A1020 0%,var(--bg) 55%);overflow-y:auto">
+    <!-- Header -->
+    <div style="text-align:center;padding:calc(var(--safe-top) + 20px) 20px 28px;flex-shrink:0">
+      <div class="display gold-text" style="font-size:46px">Velvet</div>
+      <div style="color:var(--txt2);font-size:12px;letter-spacing:3px;margin-top:6px;text-transform:uppercase">${m==="login"?"Bienvenido de vuelta":"Crear cuenta"}</div>
+    </div>
+    <!-- Tabs -->
+    <div style="margin:0 22px 26px;display:flex;background:var(--surf);border-radius:16px;padding:4px;border:1px solid var(--border)">
+      ${["login","register"].map(t=>`<button class="btn" onclick="S.loginMode='${t}';S.regStep=1;render()" style="flex:1;padding:12px 0;border-radius:12px;font-size:14px;background:${m===t?"var(--gold)":"transparent"};color:${m===t?"#09090E":"var(--txt2)"}">${t==="login"?"Entrar":"Registro"}</button>`).join("")}
+    </div>
+    <!-- Form -->
+    <div style="padding:0 22px;display:flex;flex-direction:column;gap:13px">
+      ${m==="login" ? loginForm() : regForm(st)}
+    </div>
+    <div style="padding:28px 22px 40px;text-align:center;color:var(--txt3);font-size:11px;line-height:1.8">
+      Plataforma +18 · Solo adultos consensuados<br>Al registrarte aceptás nuestras normas comunitarias
+    </div>
+  </div>`;
+}
+
+function loginForm(){
+  return `<input class="input" id="li-email" placeholder="Correo electrónico" type="email" style="animation:fadeUp .3s ease">
+  <input class="input" id="li-pass" placeholder="Contraseña" type="password" style="animation:fadeUp .4s ease">
+  <button class="btn btn-gold" onclick="doLogin()" style="padding:16px;font-size:15px;margin-top:6px;animation:fadeUp .5s ease">Iniciar sesión</button>
+  <div style="display:flex;gap:10px;align-items:center;margin:4px 0"><div style="flex:1;height:1px;background:var(--border)"></div><span style="color:var(--txt3);font-size:12px">o</span><div style="flex:1;height:1px;background:var(--border)"></div></div>
+  <div style="display:flex;gap:10px">
+    <button class="btn btn-ghost" onclick="doLogin()" style="flex:1;padding:13px;font-size:14px">🍎 Apple</button>
+    <button class="btn btn-ghost" onclick="doLogin()" style="flex:1;padding:13px;font-size:14px">🇬 Google</button>
+  </div>
+  <button style="background:none;border:none;color:var(--txt2);font-size:13px;cursor:pointer;padding:4px">¿Olvidaste tu contraseña?</button>`;
+}
+
+function regForm(st){
+  const steps = {
+    1:`<div style="color:var(--txt2);font-size:11px;text-transform:uppercase;letter-spacing:1.5px">Paso 1 de 3 — Datos básicos</div>
+      <input class="input" placeholder="Nombre o apodo" id="r-name">
+      <input class="input" placeholder="Correo electrónico" type="email" id="r-email">
+      <input class="input" placeholder="Contraseña (mínimo 6 caracteres)" type="password" id="r-pass">
+      <input class="input" placeholder="WhatsApp con código de país (+54...)" type="tel" id="r-wa">
+      <input class="input" placeholder="Edad (debe ser 18 o más)" type="number" min="18" max="99" id="r-age">
+      <button class="btn btn-gold" onclick="S.regStep=2;render()" style="padding:16px;font-size:15px">Continuar →</button>`,
+    2:`<div style="color:var(--txt2);font-size:11px;text-transform:uppercase;letter-spacing:1.5px">Paso 2 de 3 — Tu perfil</div>
+      <input class="input" placeholder="Ciudad" id="r-city">
+      <select class="input" id="r-gender"><option value="" disabled selected>Género</option><option>Hombre</option><option>Mujer</option><option>No binario</option><option>Otro</option></select>
+      <select class="input" id="r-ori"><option value="" disabled selected>Orientación sexual</option><option>Heterosexual</option><option>Gay</option><option>Lesbiana</option><option>Bisexual</option><option>Pansexual</option><option>Asexual</option><option>Otro</option></select>
+      <textarea class="input" placeholder="Biografía corta (qué buscas, qué te gusta...)" rows="3" id="r-bio"></textarea>
+      <div style="display:flex;gap:10px">
+        <button class="btn btn-ghost" onclick="S.regStep=1;render()" style="padding:14px 20px;font-size:14px">← Atrás</button>
+        <button class="btn btn-gold" onclick="S.regStep=3;render()" style="flex:1;padding:14px;font-size:14px">Continuar →</button>
+      </div>`,
+    3:`<div style="color:var(--txt2);font-size:11px;text-transform:uppercase;letter-spacing:1.5px">Paso 3 de 3 — Fotos y confirmación</div>
+      <div class="card" style="padding:16px;border-color:var(--gold-glow)">
+        <div style="color:var(--gold);font-weight:700;font-size:13px;margin-bottom:12px">📸 Subir fotos (mínimo 4)</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          ${[0,1,2,3].map(i=>`<div style="aspect-ratio:1;border-radius:12px;background:var(--surf);border:1.5px dashed var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer">
+            ${IC.camera("var(--txt3)",22)}
+            <span style="font-size:10px;color:var(--txt3)">${i===0?"Principal":`Foto ${i+1}`}</span>
+          </div>`).join("")}
+        </div>
+      </div>
+      <label style="display:flex;align-items:flex-start;gap:12px;cursor:pointer" onclick="S.age18=!S.age18;render()">
+        <div class="check-box ${S.age18?"on":""}">${S.age18?IC.check("#09090E",13):""}</div>
+        <span style="color:var(--txt2);font-size:13px;line-height:1.5;flex:1">Confirmo que tengo 18 años o más</span>
+      </label>
+      <label style="display:flex;align-items:flex-start;gap:12px;cursor:pointer" onclick="S.terms=!S.terms;render()">
+        <div class="check-box ${S.terms?"on":""}">${S.terms?IC.check("#09090E",13):""}</div>
+        <span style="color:var(--txt2);font-size:13px;line-height:1.5;flex:1">Acepto los Términos y la Política de Privacidad</span>
+      </label>
+      <div style="display:flex;gap:10px">
+        <button class="btn btn-ghost" onclick="S.regStep=2;render()" style="padding:14px 20px;font-size:14px">← Atrás</button>
+        <button class="btn btn-gold" onclick="doRegister()" ${!S.age18||!S.terms?"disabled":""} style="flex:1;padding:14px;font-size:14px;opacity:${!S.age18||!S.terms?.4:1}">Crear cuenta ✓</button>
+      </div>`
+  };
+  return steps[st]||steps[1];
+}
+
+function doLogin(){
+  S.user = {name:"Alex M.",age:27,city:"Buenos Aires",bio:"Amante del arte contemporáneo. Busco conexiones genuinas. 🌙",premium:false,verified:true,online:true,photos:["https://i.pravatar.cc/400?img=70","https://i.pravatar.cc/400?img=71","https://i.pravatar.cc/400?img=72","https://i.pravatar.cc/400?img=73"],interests:["Arte","Música","Viajes","Fotografía"],orientation:"Bisexual",gender:"Hombre",wa:CFG.waSoporte};
+  navigate("discover");
+}
+function doRegister(){ doLogin(); }
+
+/* ── DISCOVER / SWIPE ────────────────────────────────────── */
+function screenDiscover(){
+  const p = PROFILES[S.swipeIdx % PROFILES.length];
+  const np = PROFILES[(S.swipeIdx+1) % PROFILES.length];
+  const pi = S.photoIdx;
+  const dots = p.photos.map((_,i)=>`<div style="flex:1;height:3px;border-radius:2px;background:${i===pi?"white":"rgba(255,255,255,.3)"};transition:.2s"></div>`).join("");
+  const like = S.likeHint;
+
+  return `<div class="screen">
+    <!-- Header -->
+    <div style="padding:calc(var(--safe-top) + 6px) 20px 12px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0">
+      <div>
+        <div class="display" style="font-size:28px">Descubrir <span class="gold-text">✦</span></div>
+        <div style="color:var(--txt2);font-size:12px;margin-top:2px">Buenos Aires · 25 km</div>
+      </div>
+      <div style="display:flex;gap:10px">
+        <button style="width:40px;height:40px;border-radius:12px;background:var(--surf);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer">${IC.filter("var(--txt2)",18)}</button>
+        <button style="width:40px;height:40px;border-radius:12px;background:var(--surf);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer">${IC.bell("var(--txt2)",18)}</button>
+      </div>
+    </div>
+
+    <!-- Cards area -->
+    <div id="swipe-area" style="flex:1;position:relative;margin:0 14px;overflow:hidden"
+      ontouchstart="swipeTouchStart(event)" ontouchmove="swipeTouchMove(event)" ontouchend="swipeTouchEnd(event)">
+
+      <!-- Behind -->
+      <div class="swipe-card" style="z-index:9;transform:scale(.95) translateY(14px)">
+        <img src="${np.photos[0]}" style="width:100%;height:100%;object-fit:cover;opacity:.55">
+      </div>
+
+      <!-- Main -->
+      <div id="main-card" class="swipe-card ${S.swipeAnim==="right"?"anim-r":S.swipeAnim==="left"?"anim-l":""}" style="z-index:10">
+        <img src="${p.photos[pi]}" style="width:100%;height:100%;object-fit:cover;pointer-events:none" draggable="false">
+
+        <!-- Photo dots -->
+        <div style="position:absolute;top:14px;left:12px;right:12px;display:flex;gap:5px">${dots}</div>
+
+        <!-- Tap zones -->
+        <div style="position:absolute;inset:0;display:flex">
+          <div style="flex:1" onclick="prevPhoto()"></div>
+          <div style="flex:1" onclick="nextPhoto()"></div>
+        </div>
+
+        <!-- LIKE/NOPE badges -->
+        ${like==="right"?`<div style="position:absolute;top:40px;left:18px;padding:6px 18px;border-radius:10px;border:3px solid #34D399;color:#34D399;font-family:var(--fd);font-size:26px;font-weight:600;transform:rotate(-15deg);letter-spacing:2px">LIKE</div>`:""}
+        ${like==="left"?`<div style="position:absolute;top:40px;right:18px;padding:6px 18px;border-radius:10px;border:3px solid var(--rose);color:var(--rose);font-family:var(--fd);font-size:26px;font-weight:600;transform:rotate(15deg);letter-spacing:2px">NOPE</div>`:""}
+
+        <!-- Gradient -->
+        <div style="position:absolute;inset:0;background:linear-gradient(to bottom,transparent 36%,rgba(9,9,14,.96) 100%);pointer-events:none"></div>
+
+        <!-- Info -->
+        <div style="position:absolute;bottom:0;left:0;right:0;padding:20px 20px 22px;pointer-events:none">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:5px">
+            <span class="display" style="font-size:30px;color:white">${p.name}</span>
+            <span class="display" style="font-size:22px;color:rgba(255,255,255,.75)">${p.age}</span>
+            ${p.verified?IC.check("#60A5FA",17):""}
+            ${p.premium?`<span class="badge-vip">VIP</span>`:""}
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+            ${IC.map("rgba(255,255,255,.5)",13)}
+            <span style="color:rgba(255,255,255,.6);font-size:13px">${p.city} · ${p.dist}</span>
+            ${p.online?`<div style="width:8px;height:8px;background:var(--green);border-radius:50%;margin-left:4px"></div><span style="color:var(--green);font-size:12px">En línea</span>`:""}
+          </div>
+          <p style="color:rgba(255,255,255,.7);font-size:13px;line-height:1.55;margin-bottom:12px">${p.bio}</p>
+          <div style="display:flex;flex-wrap:wrap;gap:6px">
+            ${p.interests.map(t=>`<span style="background:rgba(201,169,110,.18);border:1px solid rgba(201,169,110,.3);color:#E8C876;border-radius:20px;padding:3px 11px;font-size:11px;font-weight:500">${t}</span>`).join("")}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Action buttons -->
+    <div style="display:flex;justify-content:center;align-items:center;gap:14px;padding:16px 20px 90px;flex-shrink:0">
+      <button onclick="swipeLeft()" style="width:58px;height:58px;border-radius:50%;background:var(--surf);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 20px rgba(232,84,122,.2)">
+        ${IC.x("var(--rose)",26)}
+      </button>
+      <button style="width:46px;height:46px;border-radius:50%;background:var(--surf);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer">
+        ${IC.bolt("var(--gold)",20)}
+      </button>
+      <button onclick="swipeRight()" style="width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,var(--rose),#FF7BAC);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 28px rgba(232,84,122,.5);border:none">
+        ${IC.heartF("white",32)}
+      </button>
+      <button style="width:46px;height:46px;border-radius:50%;background:var(--surf);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer">
+        ${IC.star("var(--purple)",20)}
+      </button>
+      <button onclick="openWA('${p.wa}')" style="width:58px;height:58px;border-radius:50%;background:var(--surf);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 4px 20px rgba(37,211,102,.2)">
+        ${IC.wa("#25D366",26)}
+      </button>
+    </div>
+
+    <!-- Match overlay -->
+    ${S.showMatch && S.matchProfile ? matchOverlay(S.matchProfile) : ""}
+  </div>`;
+}
+
+function prevPhoto(){ S.photoIdx = Math.max(0, S.photoIdx-1); render(); }
+function nextPhoto(){ const p = PROFILES[S.swipeIdx % PROFILES.length]; S.photoIdx = Math.min(p.photos.length-1, S.photoIdx+1); render(); }
+
+function swipeRight(){
+  const p = PROFILES[S.swipeIdx % PROFILES.length];
+  S.swipeAnim = "right"; S.likeHint = "right"; render();
+  setTimeout(()=>{
+    if(Math.random() > .45){ S.matchProfile = p; S.showMatch = true; }
+    else { S.swipeIdx++; S.photoIdx=0; S.swipeAnim=null; S.likeHint=null; }
+    render();
+  },380);
+}
+function swipeLeft(){
+  S.swipeAnim = "left"; S.likeHint = "left"; render();
+  setTimeout(()=>{ S.swipeIdx++; S.photoIdx=0; S.swipeAnim=null; S.likeHint=null; render(); },380);
+}
+function closeMatch(){ S.showMatch=false; S.matchProfile=null; S.swipeIdx++; S.photoIdx=0; render(); }
+
+// Touch swipe
+function swipeTouchStart(e){ S.touchStart = e.touches[0].clientX; S.isDragging=false; }
+function swipeTouchMove(e){
+  const dx = e.touches[0].clientX - S.touchStart;
+  S.touchDx = dx; S.isDragging = Math.abs(dx)>10;
+  const card = $("main-card");
+  if(card && S.isDragging){
+    card.style.transform = `translateX(${dx}px) rotate(${dx*.05}deg)`;
+    S.likeHint = dx>30?"right":dx<-30?"left":null;
+    // update hints without full render
+    const ln = qs(".like-hint-l"), rn = qs(".like-hint-r");
+  }
+}
+function swipeTouchEnd(){
+  const card = $("main-card");
+  if(card) card.style.transform="";
+  S.likeHint=null;
+  if(!S.isDragging){S.isDragging=false;return;}
+  const dx = S.touchDx;
+  S.isDragging=false; S.touchDx=0;
+  if(dx>80) swipeRight();
+  else if(dx<-80) swipeLeft();
+  else render();
+}
+
+function matchOverlay(p){
+  return `<div class="overlay" onclick="">
+    <div style="text-align:center;animation:matchPop .5s cubic-bezier(.22,1,.36,1);width:100%">
+      <div style="font-family:var(--fd);font-size:13px;color:var(--txt2);letter-spacing:5px;text-transform:uppercase;margin-bottom:8px">¡Es un</div>
+      <div class="display gold-text" style="font-size:64px;line-height:1">Match!</div>
+      <div style="color:var(--txt2);font-size:15px;margin-top:8px">Tú y <strong style="color:var(--txt)">${p.name}</strong> se gustaron 💫</div>
+
+      <div style="display:flex;justify-content:center;align-items:center;margin-top:32px">
+        <img src="https://i.pravatar.cc/200?img=70" style="width:86px;height:86px;border-radius:50%;border:3px solid var(--gold);object-fit:cover;margin-right:-14px;z-index:1">
+        <div style="width:38px;height:38px;background:var(--rose);border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:2;box-shadow:0 0 24px rgba(232,84,122,.6);animation:heartbeat 1.2s ease infinite">${IC.heartF("white",18)}</div>
+        <img src="${p.photos[0]}" style="width:86px;height:86px;border-radius:50%;border:3px solid var(--gold);object-fit:cover;margin-left:-14px;z-index:1">
+      </div>
+
+      <div style="margin-top:32px;display:flex;flex-direction:column;gap:11px">
+        <button class="btn btn-gold" onclick="closeMatch();navigate('chats')" style="width:100%;padding:16px;font-size:15px">Enviar mensaje</button>
+        <button class="btn btn-wa" onclick="openWA('${p.wa}','Hola ${p.name}! Hicimos match en Velvet 🔥')" style="padding:15px;font-size:14px;border-radius:50px;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;font-family:var(--fb);font-weight:600">
+          ${IC.wa("white",18)} Abrir WhatsApp directo
+        </button>
+        <button class="btn btn-ghost" onclick="closeMatch()" style="padding:14px;font-size:14px;width:100%">Seguir explorando</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ── MATCHES ─────────────────────────────────────────────── */
+function screenMatches(){
+  return `<div class="screen">
+    <div style="padding:calc(var(--safe-top) + 6px) 20px 14px;flex-shrink:0">
+      <div class="display" style="font-size:28px">Matches <span class="gold-text">✦</span></div>
+      <div style="color:var(--txt2);font-size:12px;margin-top:2px">${MATCHES.length} conexiones · ${MATCHES.reduce((s,m)=>s+(m.unread||0),0)} sin leer</div>
+    </div>
+
+    <!-- Story row -->
+    <div style="padding:0 20px 18px;flex-shrink:0">
+      <div style="font-size:11px;color:var(--txt2);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:12px">Nuevos</div>
+      <div style="display:flex;gap:14px;overflow-x:auto;padding-bottom:4px">
+        ${MATCHES.map(m=>`
+          <div style="display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer;flex-shrink:0" onclick="S.activeChat=${JSON.stringify(m).replace(/"/g,"'")};navigate('chat')">
+            <div class="story-ring"><img src="${m.photo}" style="width:60px;height:60px;border-radius:50%;object-fit:cover;border:2.5px solid var(--bg);display:block"></div>
+            <span style="font-size:11px;color:var(--txt)">${m.name}</span>
+          </div>`).join("")}
+      </div>
+    </div>
+    <div class="sep"></div>
+
+    <!-- List -->
+    <div class="scrollable" style="padding:14px 20px;padding-bottom:90px">
+      <div style="font-size:11px;color:var(--txt2);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:12px">Mensajes</div>
+      ${MATCHES.map(m=>`
+        <div class="card" onclick="openChat(${JSON.stringify(m).replace(/"/g,"'")})" style="display:flex;align-items:center;gap:14px;padding:14px 16px;margin-bottom:10px;cursor:pointer;transition:.15s;${m.unread?"background:rgba(201,169,110,.06);border-color:var(--gold-glow)":""}">
+          <div style="position:relative;flex-shrink:0">
+            <img src="${m.photo}" style="width:52px;height:52px;border-radius:50%;object-fit:cover">
+            ${m.online?`<div class="dot-online" style="position:absolute;bottom:2px;right:2px"></div>`:""}
+          </div>
+          <div style="flex:1;min-width:0">
+            <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+              <div style="display:flex;align-items:center;gap:6px">
+                <span style="font-weight:600;font-size:15px">${m.name}, ${m.age}</span>
+                ${m.premium?`<span class="badge-vip">VIP</span>`:""}
+              </div>
+              <span style="font-size:11px;color:var(--txt3)">${m.time}</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <span style="color:var(--txt2);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:200px">${m.lastMsg}</span>
+              ${m.unread?`<div style="width:20px;height:20px;border-radius:50%;background:var(--rose);color:white;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0">${m.unread}</div>`:""}
+            </div>
+          </div>
+        </div>`).join("")}
+    </div>
+  </div>`;
+}
+
+function openChat(m){
+  if(typeof m === "string") m = JSON.parse(m.replace(/'/g,'"'));
+  S.activeChat = m;
+  S.chatMsgs = [...CHAT_MSGS];
+  navigate("chat");
+}
+
+/* ── CHAT ────────────────────────────────────────────────── */
+function screenChat(){
+  const c = S.activeChat || MATCHES[0];
+  const msgs = S.chatMsgs;
+  return `<div class="screen">
+    <!-- Header -->
+    <div style="padding:calc(var(--safe-top) + 4px) 14px 12px;display:flex;align-items:center;gap:12px;background:var(--surf);border-bottom:1px solid var(--border);flex-shrink:0">
+      <button onclick="navigate('matches')" style="background:none;border:none;cursor:pointer;padding:4px;flex-shrink:0">${IC.back("var(--txt)",22)}</button>
+      <div style="position:relative;flex-shrink:0">
+        <img src="${c.photo}" style="width:42px;height:42px;border-radius:50%;object-fit:cover">
+        ${c.online?`<div class="dot-online" style="position:absolute;bottom:1px;right:1px"></div>`:""}
+      </div>
+      <div style="flex:1">
+        <div style="font-weight:600;font-size:16px">${c.name}, ${c.age}</div>
+        <div style="color:${c.online?"var(--green)":"var(--txt2)"};font-size:12px">${c.online?"En línea ahora":"Última vez hace 2h"}</div>
+      </div>
+      <button onclick="openWA('${c.wa||CFG.waSoporte}')" style="background:none;border:none;cursor:pointer;padding:6px" title="Abrir WhatsApp">${IC.wa("#25D366",24)}</button>
+      <button style="background:none;border:none;cursor:pointer;padding:6px">${IC.more("var(--txt2)",22)}</button>
+    </div>
+
+    <!-- Messages -->
+    <div class="scrollable" id="chat-scroll" style="padding:16px 16px 8px">
+      ${msgs.map(m=>`
+        <div style="display:flex;justify-content:${m.from==="me"?"flex-end":"flex-start"};margin-bottom:8px;animation:fadeUp .2s ease">
+          <div class="${m.from==="me"?"bubble-me":"bubble-them"}" style="max-width:74%;padding:10px 14px;font-size:14px;line-height:1.5">
+            ${m.text}
+            <div style="text-align:right;margin-top:3px;font-size:10px;color:${m.from==="me"?"rgba(0,0,0,.4)":"var(--txt3)"}">${m.time}${m.from==="me"?" ✓✓":""}</div>
+          </div>
+        </div>`).join("")}
+    </div>
+
+    <!-- Input -->
+    <div style="padding:10px 12px;padding-bottom:calc(var(--safe-bot) + 10px);background:var(--surf);border-top:1px solid var(--border);display:flex;gap:8px;align-items:center;flex-shrink:0">
+      <button style="background:none;border:none;cursor:pointer;padding:6px;flex-shrink:0">${IC.img("var(--txt2)",22)}</button>
+      <div style="flex:1;background:var(--card);border-radius:22px;padding:10px 16px;border:1px solid var(--border)">
+        <input id="chat-input" placeholder="Escribe un mensaje..." onkeydown="if(event.key==='Enter')sendMsg()" style="background:none;border:none;outline:none;color:var(--txt);font-family:var(--fb);font-size:14px;width:100%">
+      </div>
+      <button style="background:none;border:none;cursor:pointer;padding:6px;flex-shrink:0">${IC.mic("var(--txt2)",22)}</button>
+      <button onclick="sendMsg()" id="send-btn" style="width:42px;height:42px;border-radius:50%;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;background:var(--card);transition:.2s;flex-shrink:0">${IC.send("var(--txt3)",18)}</button>
+    </div>
+  </div>`;
+}
+
+function sendMsg(){
+  const inp = $("chat-input");
+  if(!inp||!inp.value.trim()) return;
+  const txt = inp.value.trim();
+  S.chatMsgs.push({id:Date.now(),from:"me",text:txt,time:timeNow()});
+  render();
+  setTimeout(()=>{
+    S.chatMsgs.push({id:Date.now()+1,from:"them",text:AUTO_REPLIES[Math.floor(Math.random()*AUTO_REPLIES.length)],time:timeNow()});
+    render();
+    const sc = $("chat-scroll");
+    if(sc) sc.scrollTop = sc.scrollHeight;
+  },1400);
+}
+
+/* ── PROFILE ─────────────────────────────────────────────── */
+function screenProfile(){
+  const u = S.user || {};
+  const photos = u.photos || ["https://i.pravatar.cc/400?img=70","https://i.pravatar.cc/400?img=71","https://i.pravatar.cc/400?img=72","https://i.pravatar.cc/400?img=73"];
+  const pt = S.profileTab;
+  return `<div class="screen" style="overflow-y:auto">
+    <!-- Cover -->
+    <div style="position:relative;height:230px;flex-shrink:0">
+      <img src="https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=800&q=80" style="width:100%;height:100%;object-fit:cover">
+      <div style="position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.15),rgba(9,9,14,.92))"></div>
+      <div style="position:absolute;top:calc(var(--safe-top) + 10px);right:16px;display:flex;gap:10px">
+        <button style="width:38px;height:38px;border-radius:11px;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;cursor:pointer">${IC.settings("var(--txt2)",16)}</button>
+      </div>
+      <div style="position:absolute;bottom:-42px;left:20px">
+        <div style="position:relative;display:inline-block">
+          <img src="${photos[0]}" style="width:86px;height:86px;border-radius:50%;object-fit:cover;border:3.5px solid var(--bg);display:block">
+          <div style="position:absolute;bottom:4px;right:4px;width:18px;height:18px;border-radius:50%;background:var(--green);border:2.5px solid var(--bg)"></div>
+        </div>
+      </div>
+    </div>
+
+    <div style="padding:52px 20px 20px">
+      <!-- Name row -->
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px">
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <span class="display" style="font-size:28px">${u.name||"Alex M."}</span>
+            <span class="display" style="font-size:22px;color:var(--txt2)">${u.age||27}</span>
+            ${u.verified?IC.check("#60A5FA",16):""}
+            ${u.premium?`<span class="badge-vip">VIP</span>`:""}
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;margin-top:4px">
+            ${IC.map("var(--txt3)",13)}
+            <span style="color:var(--txt2);font-size:13px">${u.city||"Buenos Aires"} · ${u.orientation||"Bisexual"}</span>
+          </div>
+        </div>
+        ${!u.premium?`<button class="btn btn-gold" onclick="navigate('premium')" style="padding:9px 16px;font-size:12px">⭐ VIP</button>`:`<span class="badge-vip" style="padding:6px 14px;font-size:12px">VIP ACTIVO</span>`}
+      </div>
+
+      <!-- Bio -->
+      <p style="color:var(--txt2);font-size:14px;line-height:1.65;margin-bottom:14px">${u.bio||"Amante del arte contemporáneo. Busco conexiones genuinas. 🌙"}</p>
+
+      <!-- Tags -->
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px">
+        ${(u.interests||["Arte","Música","Viajes","Fotografía"]).map(t=>`<span class="tag">${t}</span>`).join("")}
+      </div>
+
+      <!-- Stats -->
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:22px">
+        ${[["127","Likes"],["43","Matches"],["89","Visitas"]].map(([n,l])=>`
+          <div class="card" style="padding:14px;text-align:center">
+            <div class="display gold-text" style="font-size:26px;font-weight:500">${n}</div>
+            <div style="color:var(--txt2);font-size:11px;margin-top:3px">${l}</div>
+          </div>`).join("")}
+      </div>
+
+      <!-- Tabs -->
+      <div style="display:flex;border-bottom:1px solid var(--border);margin-bottom:16px">
+        ${["fotos","sobre mí","seguridad"].map(t=>`
+          <button onclick="S.profileTab='${t}';render()" style="flex:1;padding:12px 0;background:none;border:none;border-bottom:2px solid ${pt===t?"var(--gold)":"transparent"};color:${pt===t?"var(--gold)":"var(--txt2)"};font-family:var(--fb);font-size:12px;font-weight:600;cursor:pointer;text-transform:capitalize;transition:.2s">${t}</button>`).join("")}
+      </div>
+
+      <!-- Tab content -->
+      ${pt==="fotos"?`
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px">
+          ${photos.map((p,i)=>`<div style="aspect-ratio:1;border-radius:10px;overflow:hidden;position:relative"><img src="${p}" style="width:100%;height:100%;object-fit:cover">${i===0?`<div style="position:absolute;bottom:6px;left:6px;background:var(--gold);color:#09090E;font-size:9px;font-weight:700;padding:2px 7px;border-radius:10px">Principal</div>`:""}</div>`).join("")}
+          <div style="aspect-ratio:1;border-radius:10px;background:var(--surf);border:2px dashed var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer">${IC.plus("var(--txt3)",22)}<span style="font-size:10px;color:var(--txt3)">Agregar</span></div>
+        </div>`:""}
+
+      ${pt==="sobre mí"?`
+        <div>
+          ${[["Género",u.gender||"Hombre"],["Orientación",u.orientation||"Bisexual"],["Ciudad",u.city||"Buenos Aires"],["WhatsApp",u.wa||"+54 9 11 1234-5678"],["Edad",`${u.age||27} años`],["Miembro desde","Enero 2025"]].map(([k,v])=>`
+            <div style="display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--border)">
+              <span style="color:var(--txt2);font-size:13px">${k}</span>
+              <span style="color:var(--txt);font-size:13px;font-weight:500">${v}</span>
+            </div>`).join("")}
+        </div>`:""}
+
+      ${pt==="seguridad"?`
+        <div style="display:flex;flex-direction:column;gap:10px">
+          ${[["shield","Verificar identidad","Obtené la insignia verificado"],["lock","Cambiar contraseña","Última vez hace 30 días"],["flag","Mis reportes","0 reportes activos"]].map(([ic,lbl,sub])=>`
+            <div class="card" style="padding:14px 16px;display:flex;align-items:center;gap:14px;cursor:pointer">
+              <div style="width:38px;height:38px;border-radius:10px;background:var(--gold-soft);display:flex;align-items:center;justify-content:center">${IC[ic]?IC[ic]("var(--gold)",18):""}</div>
+              <div><div style="font-weight:500;font-size:14px">${lbl}</div><div style="color:var(--txt2);font-size:12px;margin-top:2px">${sub}</div></div>
+            </div>`).join("")}
+          <button class="btn btn-ghost" onclick="S.user=null;navigate('login')" style="padding:14px;font-size:14px;color:var(--rose);border-color:var(--rose);gap:8px;margin-top:6px;width:100%">
+            ${IC.logout("var(--rose)",18)} Cerrar sesión
+          </button>
+        </div>`:""}
+
+      <div style="height:90px"></div>
+    </div>
+  </div>`;
+}
+
+/* ── PREMIUM ─────────────────────────────────────────────── */
+function screenPremium(){
+  if(S.premiumStep===2) return premiumPayment();
+  const plan = S.premiumPlan;
+  const pd = CFG.planes[plan];
+  const features = ["💬 Mensajes ilimitados","👁️ Ver quién te dio Like","🚀 Boost de perfil diario","⭐ Insignia VIP dorada","🕵️ Modo Incógnito","🎯 Filtros exclusivos","📈 Prioridad en búsquedas","🔒 Soporte 24hs prioritario"];
+  return `<div class="screen" style="overflow-y:auto">
+    <!-- Hero -->
+    <div style="padding:calc(var(--safe-top) + 14px) 20px 28px;background:radial-gradient(ellipse at 50% 0%,#2A1F10 0%,var(--bg) 65%);text-align:center;flex-shrink:0">
+      <div style="animation:float 3s ease-in-out infinite;font-size:52px;line-height:1;margin-bottom:12px">👑</div>
+      <div class="display gold-text" style="font-size:38px;letter-spacing:3px">Velvet VIP</div>
+      <div style="color:var(--txt2);font-size:14px;margin-top:8px">Acceso exclusivo · Sin renovación automática</div>
+    </div>
+
+    <div style="padding:0 20px">
+      <!-- Features grid -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:24px">
+        ${features.map(f=>`<div class="card" style="padding:13px 14px;font-size:13px;font-weight:500">${f}</div>`).join("")}
+      </div>
+
+      <!-- Plan selector -->
+      <div style="font-size:11px;color:var(--txt2);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:12px;text-align:center">Elegí tu plan</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:24px">
+        ${Object.entries(CFG.planes).map(([k,v])=>`
+          <div onclick="S.premiumPlan='${k}';render()" style="border:2px solid ${plan===k?"var(--gold)":"var(--border)"};border-radius:16px;padding:16px 8px;text-align:center;cursor:pointer;background:${plan===k?"var(--gold-soft)":"var(--card)"};position:relative;transition:.2s;${plan===k?"animation:goldGlow 2.5s ease infinite":""}">
+            ${v.ahorro?`<div style="position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--gold);color:#09090E;font-size:9px;font-weight:800;padding:3px 9px;border-radius:10px;white-space:nowrap">${v.ahorro}</div>`:""}
+            ${v.popular&&!v.ahorro?`<div style="position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--rose);color:white;font-size:9px;font-weight:800;padding:3px 9px;border-radius:10px;white-space:nowrap">Popular</div>`:""}
+            <div style="color:var(--txt2);font-size:10px;text-transform:uppercase;letter-spacing:1px">${v.label}</div>
+            <div class="display" style="font-size:22px;font-weight:500;color:${plan===k?"var(--gold)":"var(--txt)"};margin-top:5px">${v.precio}</div>
+          </div>`).join("")}
+      </div>
+
+      <button class="btn btn-gold" onclick="S.premiumStep=2;render()" style="width:100%;padding:18px;font-size:16px;margin-bottom:10px">
+        Activar VIP — ${pd.precio}
+      </button>
+      <div style="color:var(--txt3);font-size:11px;text-align:center;line-height:1.8;padding-bottom:90px">
+        Sin renovación automática · Activación manual en menos de 24hs<br>
+        Pagos seguros mediante Mercado Pago 🔒
+      </div>
+    </div>
+  </div>`;
+}
+
+function premiumPayment(){
+  const pd = CFG.planes[S.premiumPlan];
+  const waMsg = encodeURIComponent(`${CFG.whatsappMensaje||"Hola! Quiero activar VIP Velvet."} Plan: ${pd.label} (${pd.precio})`);
+  const waLink = `https://wa.me/${CFG.waSoporte}?text=${waMsg}`;
+  return `<div class="screen" style="overflow-y:auto">
+    <div style="padding:calc(var(--safe-top) + 8px) 20px 16px;display:flex;align-items:center;gap:12px;flex-shrink:0">
+      <button onclick="S.premiumStep=1;render()" style="background:none;border:none;cursor:pointer">${IC.back("var(--txt)",22)}</button>
+      <div>
+        <div class="display" style="font-size:22px">Activar Premium</div>
+        <div style="color:var(--txt2);font-size:12px">Plan ${pd.label} — ${pd.precio}</div>
+      </div>
+    </div>
+
+    <div style="padding:0 20px;display:flex;flex-direction:column;gap:14px;padding-bottom:50px">
+
+      <!-- Steps -->
+      ${[[1,"💳","Realizá el pago",`Transferí ${pd.precio} a nuestra cuenta de Mercado Pago`],[2,"📲","Envianos el comprobante","Mandá una foto del comprobante por WhatsApp al número de soporte"],[3,"✅","Activamos tu VIP","En menos de 24hs tu cuenta se activa y recibís la insignia VIP"]].map(([n,e,t,b])=>`
+        <div style="display:flex;gap:14px;align-items:flex-start">
+          <div style="width:36px;height:36px;border-radius:50%;background:var(--gold);color:#09090E;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;flex-shrink:0">${n}</div>
+          <div><div style="font-weight:600;font-size:15px;margin-bottom:3px">${e} ${t}</div><div style="color:var(--txt2);font-size:13px;line-height:1.55">${b}</div></div>
+        </div>`).join("")}
+
+      <!-- MP Data -->
+      <div class="card" style="padding:18px;border-color:var(--gold-glow)">
+        <div style="color:var(--gold);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:1px;margin-bottom:14px">🟦 Datos de pago — Mercado Pago</div>
+        ${[["Número de cuenta",CFG.mpCuenta],["Alias",CFG.mpAlias],["Monto",pd.precio],["Concepto",`VIP Velvet · ${pd.label}`]].map(([k,v])=>`
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--border)">
+            <div>
+              <div style="color:var(--txt2);font-size:11px">${k}</div>
+              <div style="font-family:monospace;font-size:14px;color:var(--txt);margin-top:2px">${v}</div>
+            </div>
+            ${k!=="Concepto"?`<button onclick="copyText('${v}')" style="background:var(--gold-soft);border:1px solid var(--gold-glow);color:var(--gold);font-size:12px;font-weight:600;padding:5px 12px;border-radius:8px;cursor:pointer">Copiar</button>`:""}
+          </div>`).join("")}
+      </div>
+
+      <!-- QR -->
+      <div class="card" style="padding:20px;text-align:center">
+        <div style="color:var(--txt2);font-size:11px;margin-bottom:14px;text-transform:uppercase;letter-spacing:2px">QR Mercado Pago</div>
+        <div style="width:150px;height:150px;background:white;border-radius:14px;margin:0 auto;display:flex;align-items:center;justify-content:center;padding:12px">
+          <!-- ← Reemplazá esto con una etiqueta img apuntando a tu QR: -->
+          <!-- <img src="tu-qr.png" style="width:100%;height:100%;object-fit:contain"> -->
+          <div style="font-size:10px;color:#333;text-align:center;line-height:1.6;font-family:monospace">
+            Generá tu QR en<br>mercadopago.com<br>y reemplazá<br>este bloque
+          </div>
+        </div>
+        <div style="color:var(--txt3);font-size:11px;margin-top:10px">Escaneá con la app de Mercado Pago</div>
+      </div>
+
+      <!-- WA Button -->
+      <a href="${waLink}" target="_blank" rel="noopener" style="text-decoration:none">
+        <button class="btn btn-wa" style="width:100%;padding:17px;font-size:15px;border:none;border-radius:50px;cursor:pointer;font-family:var(--fb)">
+          ${IC.wa("white",22)} Enviar comprobante por WhatsApp
+        </button>
+      </a>
+
+      <div style="color:var(--txt3);font-size:11px;text-align:center;line-height:1.8">
+        Activamos tu VIP en menos de 24hs tras recibir el comprobante.<br>
+        Soporte: lunes a domingo · 9am – 11pm 🇦🇷
+      </div>
+    </div>
+  </div>`;
+}
+
+function copyText(txt){
+  navigator.clipboard.writeText(txt).catch(()=>{});
+  showToast("Copiado al portapapeles","📋");
+}
+
+/* ── ADMIN ───────────────────────────────────────────────── */
+function screenAdmin(){
+  const tab = S.adminTab;
+  const stats = [
+    {l:"Usuarios",v:"1.247",ic:"user",c:"var(--purple)"},
+    {l:"Activos hoy",v:"389",ic:"fire",c:"var(--green)"},
+    {l:"VIP",v:"83",ic:"crown",c:"var(--gold)"},
+    {l:"Reportes",v:"12",ic:"flag",c:"var(--rose)"},
+    {l:"Nuevos hoy",v:"27",ic:"plus",c:"#60A5FA"},
+    {l:"Ingresos",v:"$124k",ic:"bolt",c:"var(--green)"},
+  ];
+  return `<div class="screen">
+    <!-- Header -->
+    <div style="padding:calc(var(--safe-top) + 4px) 16px 12px;display:flex;align-items:center;gap:12px;background:var(--surf);border-bottom:1px solid var(--border);flex-shrink:0">
+      <button onclick="navigate('discover')" style="background:none;border:none;cursor:pointer">${IC.back("var(--txt)",22)}</button>
+      <div style="flex:1">
+        <div class="display" style="font-size:22px">Panel Admin 🛡️</div>
+        <div style="color:var(--txt2);font-size:12px">Control total de Velvet</div>
+      </div>
+      <div style="background:rgba(155,109,255,.15);border:1px solid rgba(155,109,255,.3);border-radius:8px;padding:4px 10px">
+        <span style="color:var(--purple);font-size:11px;font-weight:700">ADMIN</span>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div style="padding:12px 14px;flex-shrink:0">
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+        ${stats.map(s=>`<div class="card" style="padding:11px 10px;text-align:center">
+          <div style="width:28px;height:28px;border-radius:8px;background:${s.c}20;display:flex;align-items:center;justify-content:center;margin:0 auto 5px">${IC[s.ic]?IC[s.ic](s.c,14):""}</div>
+          <div class="display" style="font-size:18px;font-weight:500">${s.v}</div>
+          <div style="color:var(--txt3);font-size:10px;margin-top:1px">${s.l}</div>
+        </div>`).join("")}
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div style="display:flex;padding:0 14px;border-bottom:1px solid var(--border);flex-shrink:0">
+      ${[["usuarios","user"],["pagos","bolt"],["reportes","flag"],["fotos","img"]].map(([t,ic])=>`
+        <button onclick="S.adminTab='${t}';render()" style="flex:1;padding:9px 0;background:none;border:none;border-bottom:2px solid ${tab===t?"var(--gold)":"transparent"};color:${tab===t?"var(--gold)":"var(--txt2)"};font-family:var(--fb);font-size:11px;font-weight:600;cursor:pointer;text-transform:capitalize;transition:.15s">
+          ${IC[ic]?`<div style="display:block;margin:0 auto 3px;width:fit-content">${IC[ic](tab===t?"var(--gold)":"var(--txt2)",13)}</div>`:""}${t}
+        </button>`).join("")}
+    </div>
+
+    <!-- Tab content -->
+    <div class="scrollable" style="padding:12px 14px;padding-bottom:40px">
+      ${tab==="usuarios"?adminUsers():""}
+      ${tab==="pagos"?adminPayments():""}
+      ${tab==="reportes"?adminReports():""}
+      ${tab==="fotos"?adminPhotos():""}
+    </div>
+  </div>`;
+}
+
+function adminUsers(){
+  return S.adminUsers.map(u=>`
+    <div class="card" style="padding:12px 14px;margin-bottom:8px;display:flex;align-items:center;gap:12px;opacity:${u.banned?.5:1};transition:.25s">
+      <img src="${u.photos[0]}" style="width:46px;height:46px;border-radius:50%;object-fit:cover;flex-shrink:0">
+      <div style="flex:1;min-width:0">
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+          <span style="font-weight:600;font-size:14px">${u.name}, ${u.age}</span>
+          ${u.premium?`<span class="badge-vip">VIP</span>`:""}
+          ${u.banned?`<span style="background:rgba(232,84,122,.15);color:var(--rose);font-size:10px;padding:1px 7px;border-radius:10px;font-weight:700">BAN</span>`:""}
+        </div>
+        <div style="color:var(--txt2);font-size:12px;margin-top:2px">${u.city} · ${u.orientation}</div>
+      </div>
+      <div style="display:flex;gap:6px">
+        <button onclick="toggleAdminPremium('${u.id}')" style="width:34px;height:34px;border-radius:9px;cursor:pointer;background:${u.premium?"rgba(201,169,110,.2)":"var(--surf)"};border:1px solid ${u.premium?"var(--gold)":"var(--border)"};display:flex;align-items:center;justify-content:center;transition:.2s">${IC.crown(u.premium?"var(--gold)":"var(--txt3)",14)}</button>
+        <button onclick="toggleAdminBan('${u.id}')" style="width:34px;height:34px;border-radius:9px;cursor:pointer;background:${u.banned?"rgba(232,84,122,.15)":"var(--surf)"};border:1px solid ${u.banned?"var(--rose)":"var(--border)"};display:flex;align-items:center;justify-content:center;transition:.2s">${IC.trash(u.banned?"var(--rose)":"var(--txt3)",14)}</button>
+      </div>
+    </div>`).join("");
+}
+
+function adminPayments(){
+  return S.adminPayments.map(p=>`
+    <div class="card" style="padding:14px 16px;margin-bottom:8px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start">
+        <div>
+          <div style="font-weight:600;font-size:14px;margin-bottom:3px">${p.name}</div>
+          <div style="color:var(--txt2);font-size:12px">Plan ${p.plan} · ${p.time}</div>
+        </div>
+        <div style="text-align:right">
+          <div style="font-weight:700;color:var(--gold);font-size:15px">${p.amount}</div>
+          <div style="margin-top:5px"><span style="background:${p.status==="pagado"?"rgba(52,211,153,.15)":"var(--gold-soft)"};color:${p.status==="pagado"?"var(--green)":"var(--gold)"};font-size:10px;font-weight:700;padding:3px 9px;border-radius:10px;text-transform:uppercase">${p.status}</span></div>
+        </div>
+      </div>
+      ${p.status==="pendiente"?`<button class="btn btn-gold" onclick="activatePayment('${p.id}')" style="width:100%;padding:10px;font-size:13px;margin-top:12px">✓ Activar VIP manualmente</button>`:""}
+    </div>`).join("");
+}
+
+function adminReports(){
+  return ADMIN_REPORTS.map(r=>`
+    <div class="card" style="padding:14px 16px;margin-bottom:8px">
+      <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+        <span style="color:var(--rose);font-weight:600;font-size:13px">⚠️ ${r.reason}</span>
+        <span style="color:var(--txt3);font-size:11px">${r.time}</span>
+      </div>
+      <div style="color:var(--txt2);font-size:13px;margin-bottom:12px">
+        <span style="color:var(--txt)">${r.reporter}</span> reportó a <span style="color:var(--txt)">${r.reported}</span>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button style="flex:1;padding:9px;border-radius:10px;background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.25);color:var(--green);font-family:var(--fb);font-size:12px;font-weight:600;cursor:pointer">Ignorar</button>
+        <button style="flex:1;padding:9px;border-radius:10px;background:rgba(232,84,122,.12);border:1px solid rgba(232,84,122,.3);color:var(--rose);font-family:var(--fb);font-size:12px;font-weight:600;cursor:pointer">Banear usuario</button>
+      </div>
+    </div>`).join("");
+}
+
+function adminPhotos(){
+  return `<div style="margin-bottom:12px;color:var(--txt2);font-size:13px">Fotos pendientes de moderación:</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      ${PROFILES.slice(0,4).map(u=>`
+        <div class="card" style="overflow:hidden">
+          <img src="${u.photos[0]}" style="width:100%;aspect-ratio:1;object-fit:cover">
+          <div style="padding:10px">
+            <div style="font-size:13px;font-weight:600;margin-bottom:8px">${u.name}, ${u.age}</div>
+            <div style="display:flex;gap:6px">
+              <button style="flex:1;padding:7px;border-radius:8px;background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.25);color:var(--green);font-size:11px;cursor:pointer;font-weight:600">✓ OK</button>
+              <button style="flex:1;padding:7px;border-radius:8px;background:rgba(232,84,122,.12);border:1px solid rgba(232,84,122,.3);color:var(--rose);font-size:11px;cursor:pointer;font-weight:600">✗ Rechazar</button>
+            </div>
+          </div>
+        </div>`).join("")}
+    </div>`;
+}
+
+function toggleAdminPremium(id){ S.adminUsers = S.adminUsers.map(u=>u.id===id?{...u,premium:!u.premium}:u); showToast("Premium actualizado","👑"); render(); }
+function toggleAdminBan(id){ S.adminUsers = S.adminUsers.map(u=>u.id===id?{...u,banned:!u.banned}:u); showToast("Usuario actualizado","🔒"); render(); }
+function activatePayment(id){ S.adminPayments = S.adminPayments.map(p=>p.id===id?{...p,status:"pagado"}:p); showToast("VIP activado! ✨","👑"); render(); }
+
+/* ═══════════════════════════════════════════════════════════
+   MAIN RENDER
+═══════════════════════════════════════════════════════════ */
+function render(){
+  const app = $("app");
+  const screens = {
+    splash:   screenSplash,
+    login:    screenLogin,
+    discover: screenDiscover,
+    matches:  screenMatches,
+    chats:    screenMatches, // alias
+    chat:     screenChat,
+    premium:  screenPremium,
+    profile:  screenProfile,
+    admin:    screenAdmin,
+  };
+  const fn = screens[S.screen] || screenDiscover;
+  app.innerHTML = fn() + `<div id="bottom-nav" class="bottom-nav"></div>`;
+  renderNav();
+
+  // Admin shortcut button (hidden on splash/login)
+  if(!["splash","login","admin"].includes(S.screen)){
+    const btn = document.createElement("button");
+    btn.onclick = ()=>navigate("admin");
+    btn.style.cssText = "position:absolute;top:calc(var(--safe-top) + 54px);left:16px;background:rgba(155,109,255,.15);border:1px solid rgba(155,109,255,.3);border-radius:8px;padding:4px 10px;cursor:pointer;z-index:200;font-size:11px;font-weight:700;color:var(--purple);display:none";
+    btn.textContent = "ADMIN";
+    app.appendChild(btn);
+  }
+
+  // Scroll to bottom in chat
+  if(S.screen==="chat"){ setTimeout(()=>{ const sc=$("chat-scroll"); if(sc) sc.scrollTop=sc.scrollHeight; },50); }
+}
+
+/* ─── BOOT ─────────────────────────────────────────────────── */
+render();
+</script>
+</body>
+</html>
